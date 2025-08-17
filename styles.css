@@ -1,0 +1,240 @@
+:root {
+  --primary-color: #ff2d75;
+  --secondary-color: #7f5af0;
+  --background-color: #0a0a0a;
+  --text-color: #f0f0f0;
+  --card-bg: rgba(20, 20, 20, 0.8);
+  --card-border: rgba(255, 45, 117, 0.3);
+  --hover-shadow: rgba(255, 45, 117, 0.5);
+}
+
+/* Basic reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body & Fonts */
+body {
+  font-family: 'Space Mono', monospace;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  backdrop-filter: blur(5px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+  font-family: 'Major Mono Display', monospace;
+  font-size: clamp(2rem, 5vw, 3rem);
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  opacity: 0.8;
+}
+
+/* Feelings Container */
+.feelings-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feeling-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 15px;
+  padding: 1.5rem;
+  cursor: pointer;
+  font-family: "Suwannaphum", serif;
+  font-weight: 100;
+  font-style: normal;
+  transition: all 0.3s ease;
+}
+
+.feeling-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px var(--hover-shadow);
+  border-color: var(--primary-color);
+}
+
+/* Gallery */
+.gallery-title {
+  text-align: center;
+  margin: 2rem 1rem 1rem;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+.gallery-subtitle {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  opacity: 0.8;
+}
+
+/* Labyrinth Gallery */
+.labyrinth-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  padding: 0 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.labyrinth-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  font-family: "Suwannaphum", serif;
+  font-weight: 100;
+  font-style: normal;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.labyrinth-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.labyrinth-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px var(--hover-shadow);
+}
+
+.labyrinth-item:hover img {
+  transform: scale(1.1);
+}
+
+.labyrinth-item::after {
+  content: attr(data-feeling);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.labyrinth-item:hover::after {
+  opacity: 1;
+}
+
+/* Floating Navigation */
+.floating-nav {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  z-index: 100;
+}
+
+.nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--secondary-color);
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: var(--primary-color);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px var(--hover-shadow);
+}
+
+/* Love & Quotes Modals */
+.love-message-modal {
+  position: fixed;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  background: rgba(10,10,10,0.9);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 0.3s ease;
+}
+
+.love-message-modal.active {
+  opacity:1;
+  pointer-events:auto;
+}
+
+.message-content {
+  background: rgba(20,20,20,0.95);
+  padding: 2rem;
+  border-radius: 15px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  color: white;
+}
+
+.close-message {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Floating hearts animation */
+.floating-hearts { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+.heart { position:absolute; width:15px; height:15px; background:var(--primary-color); transform:rotate(45deg); animation: floatUp linear forwards; }
+.heart::before, .heart::after { content:""; position:absolute; width:15px; height:15px; background:var(--primary-color); border-radius:50%; }
+.heart::before { top:-7.5px; left:0; }
+.heart::after { left:-7.5px; top:0; }
+@keyframes floatUp { 0% { transform:translateY(0) rotate(45deg); opacity:1; } 100% { transform:translateY(-100vh) rotate(45deg); opacity:0; } }
+
+/* Responsive */
+@media (min-width: 768px) {
+  .feelings-container { grid-template-columns: repeat(2, 1fr); }
+  .labyrinth-gallery { grid-template-columns: repeat(auto-fill, minmax(250px,1fr)); }
+}
+
+@media (max-width: 500px) {
+  .feelings-container { grid-template-columns: 1fr; }
+  .labyrinth-gallery { grid-template-columns: 1fr; }
+}
